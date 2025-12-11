@@ -1,0 +1,57 @@
+﻿@page "/galerie"
+
+<PageTitle>Galerie</PageTitle>
+
+<img src="images/banner.jpg" height="300" alt="banner" class="responsive-banner">
+
+<br />  
+
+<div class="TextDescription">
+	<p>
+		<span class="ColorGold">*</span>
+		Více obsahu a videa naleznete na našich socialních sítích.
+	</p>
+	<a href="https://www.instagram.com/elemento.details/"
+	   target="_blank">
+		<img src="images/SocialniSiteIMG/Insta transparent.png" alt="Instagram" class="SocialLink">
+	</a>
+	<a href="https://www.facebook.com/profile.php?id=61563895794524"
+	   target="_blank">
+		<img src="images/SocialniSiteIMG/facebook transparent.png" alt="Facebook" class="SocialLink">
+	</a>
+	<a href=@("https://www.tiktok.com/@elemento.details?lang=cs-CZ")
+	   target="_blank">
+		<img src="images/SocialniSiteIMG/tiktok transparent.png" alt="TikTok" class="SocialLink">
+	</a>
+</div>
+
+<div class="GrayPanel ImageGridSpecification ">
+	<div class="GridImage">
+		@foreach (string image in ListOfPhotosForGallery)
+		{
+			<img src="@image" class="GridImage" />
+		}
+	</div>
+</div>
+
+@code {
+	public List<string> ListOfPhotosForGallery = new List<string>()
+	{
+		"images/Galerie/Image_02.JPEG", "images/Galerie/Image_03.JPEG",
+		"images/Galerie/Image_04.JPEG", "images/Galerie/Image_29.JPEG",
+		"images/Galerie/Image_31.JPEG", "images/Galerie/Image_05.JPEG",
+		"images/Galerie/Image_06.JPEG", "images/Galerie/Image_07.JPEG",
+		"images/Galerie/Image_08.JPEG", "images/Galerie/Image_09.JPEG",
+		"images/Galerie/Image_10.JPEG", "images/Galerie/Image_12.JPEG",
+		"images/Galerie/Image_13.JPEG", "images/Galerie/Image_30.JPEG",
+		"images/Galerie/Image_14.JPEG", "images/Galerie/Image_25.JPEG",
+		"images/Galerie/Image_16.JPEG", "images/Galerie/Image_19.JPEG",
+		"images/Galerie/Image_20.JPEG", "images/Galerie/Image_21.JPEG",
+		"images/Galerie/Image_22.JPEG", "images/Galerie/Image_23.JPEG",
+		"images/Galerie/Image_25.JPEG", "images/Galerie/Image_32.JPEG",
+		"images/Galerie/Image_27.JPEG", "images/Galerie/Image_26.JPEG",
+		"images/Galerie/Image_34.JPEG", "images/Galerie/Image_33.JPEG",
+		"images/Galerie/Image_35.JPEG"
+	};
+	//TODO: předělat + přidat Prohlížeč fotek při kliknutí
+}

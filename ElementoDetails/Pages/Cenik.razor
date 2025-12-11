@@ -1,0 +1,51 @@
+﻿@page "/cenik"
+@using ElementoDetails.Shared.Models;
+@using ElementoDetails.Shared.Enums;
+@using System.Text.Json
+@using System.Text
+@inject HttpClient Http
+
+<PageTitle>Ceník</PageTitle>
+
+<img src="images/banner.jpg" height="300" alt="banner" class="responsive-banner">
+
+<br />
+
+<div class="GrayPanel ServicesPanel">
+
+    <h2 align="center"><strong>Ceník služeb</strong></h2>
+
+    <br />
+
+    <div class="ButtonPanel">
+
+        <button class="PanelButton" @onclick="SwitchListOfServicesToActionBunndles">Akční balíčky</button>
+        <button class="PanelButton" @onclick="SwitchListOfServicesToMain">Základní služby</button>
+        <button class="PanelButton" @onclick="SwitchListOfServicesToSecondary">Doplňkové služby</button>
+
+    </div>
+    <div>
+        <img src="@_currentListOfServices" class="ServicesImg" />
+    </div>
+</div>
+
+@code {
+    private string _currentListOfServices = "images/ceniky/actionPage.jpg";
+
+
+    private void SwitchListOfServicesToMain()
+    {
+        _currentListOfServices = "images/ceniky/cenikPageMain.jpg";
+    }
+
+    private void SwitchListOfServicesToSecondary()
+    {
+        _currentListOfServices = "images/ceniky/cenikPage2.jpg";
+    }
+
+    private void SwitchListOfServicesToActionBunndles()
+    {
+        _currentListOfServices = "images/ceniky/actionPage.jpg";
+    }
+
+}

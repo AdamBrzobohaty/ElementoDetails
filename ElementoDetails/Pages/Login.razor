@@ -1,0 +1,64 @@
+﻿@page "/login"
+@inject NavigationManager Navigation;
+@inject Blazored.LocalStorage.ILocalStorageService LocalStorage;
+@using ElementoDetails.Shared.Models;
+@inject HttpClient Http
+
+<PageTitle>Login</PageTitle>
+
+<img src="images/banner.jpg" height="300" alt="banner" class="responsive-banner">
+
+<br />
+
+<div align="center">
+
+    <RadzenCard class="rz-my-12 rz-mx-auto rz-p-4 rz-p-md-12" style="max-width: 600px; margin: auto;">
+
+        <RadzenTemplateForm Data=@("SimpleLogin")>
+
+            <RadzenLogin AllowRegister="false"
+                         AllowResetPassword="false"
+                         @bind-Username="_name"
+                         @bind-Password="_password"
+                         Login=@(args => OnLogin(args)) />
+
+        </RadzenTemplateForm>
+
+    </RadzenCard>
+</div>
+
+<br />
+
+<p align="center">
+    <b>
+        @_wrongInput
+    </b>
+</p>
+
+@code
+{
+    private string _name { get; set; }
+    private string _password { get; set; }
+    private string _wrongInput { get; set; }
+
+    async Task OnLogin(Radzen.LoginArgs args)
+    {
+        string userName = args.Username;
+        string password = args.Password;
+
+        LoginData loginData = new(args.Username, args.Password);
+
+        var response = await Http.PostAsJsonAsync<LoginData>("api/Auth/Login", loginData);
+        string token = await response.Content.ReadAsStringAsync();
+
+        if (token != null)
+        {
+            await LocalStorage.SetItemAsync("token", token);
+            Navigation.NavigateTo("/orders");
+        }
+        else
+        {
+            _wrongInput = "Špatně zadané jméno nebo heslo";
+        }
+    }
+}

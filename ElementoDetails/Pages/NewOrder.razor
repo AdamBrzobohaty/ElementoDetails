@@ -1,0 +1,418 @@
+﻿@page "/orderForm"
+@using ElementoDetails.Shared.Models;
+@using ElementoDetails.Shared.Enums;
+@using System.Text.Json
+@using System.Text
+@using System.Collections.Generic;
+@using System.ComponentModel.DataAnnotations;
+@using System.Linq;
+@using Radzen
+@using Radzen.Blazor
+
+@inject HttpClient Http
+@inject Radzen.DialogService DialogService
+@inject IJSRuntime JS
+
+<PageTitle>Objednavkový formulář</PageTitle>
+
+<img src="images/banner.jpg" height="300" alt="banner" class="responsive-banner">
+
+<div class="GrayPanel ServicesPanel ">
+
+    <h2 align="center">
+        <strong>
+            Objednávkový formulář
+        </strong>
+    </h2>
+
+    <RadzenTemplateForm TItem="OrderInProgress"
+                        AlignItems="AlignItems.Center"
+                        JustifyContent="JustifyContent.Center"
+                        Data=@orderInProgress
+                        Submit=@OnSubmit
+                        InvalidSubmit=@OnInvalidSubmit
+                        Style=" flex-direction: flex ;  width:100%; display:flex; margin: 0 auto; justify-content:center">
+
+        <DataAnnotationsValidator />
+        <RadzenStack Gap="2rem" class="rz-p-4 rz-p-md-12"
+                     Style=" width: 50%;">
+            <RadzenRow AlignItems="AlignItems.Center"
+                       JustifyContent="JustifyContent.Center"
+                       RowGap="0.25rem">
+                <RadzenColumn Size="12"
+                              SizeMD="8">
+                    <RadzenLabel Text="* Jméno:" Component="FirstName" />
+
+                    <RadzenTextBox Name="FirstName"
+                                   @bind-Value=@orderInProgress.FirstName
+                                   Style="display: block; width: 100%;"
+                                   Placeholder="Petr" />
+
+                    <RadzenRequiredValidator Component="FirstName"
+                                             Text="Jméno je vyžadováno" />
+                </RadzenColumn>
+            </RadzenRow>
+
+            <RadzenRow AlignItems="AlignItems.Center"
+                       JustifyContent="JustifyContent.Center"
+                       RowGap="0.25rem">
+                <RadzenColumn Size="12"
+                              SizeMD="8">
+
+                    <RadzenLabel Text="* Příjmení:"
+                                 Component="LastName" />
+
+                    <RadzenTextBox Name="LastName"
+                                   @bind-Value=@orderInProgress.LastName
+                                   Style="display: block; width: 100%;"
+                                   Placeholder="Vlastník" />
+                    <RadzenRequiredValidator Component="LastName"
+                                             Text="Přijmení je vyžadováno" />
+                </RadzenColumn>
+            </RadzenRow>
+            <RadzenRow AlignItems="AlignItems.Center"
+                       JustifyContent="JustifyContent.Center"
+                       RowGap="0.25rem">
+                <RadzenColumn Size="12"
+                              SizeMD="8">
+                    <RadzenLabel Text="* Telefonní číslo:"
+                                 Component="PhoneNumber" />
+
+                    <RadzenTextBox Name="PhoneNumber"
+                                   @bind-Value=@orderInProgress.PhoneNumber
+                                   Style="display: block; width: 100%;"
+                                   Placeholder="+420 606 026 014" />
+
+                    <RadzenRequiredValidator Component="PhoneNumber"
+                                             Text="Telefoní číslo je vyžadováno" />
+
+                    <RadzenRegexValidator Component="PhoneNumber"
+                                          Text="Neplatný formát pro telefonní číslo"
+                                          Pattern="^(\+\d{3}\s?)?\d{3}\s?\d{3}\s?\d{3}$" />
+                </RadzenColumn>
+            </RadzenRow>
+            <RadzenRow AlignItems="AlignItems.Center"
+                       JustifyContent="JustifyContent.Center"
+                       RowGap="0.25rem">
+                <RadzenColumn Size="12"
+                              SizeMD="8">
+                    <RadzenLabel Text="* Email:"
+                                 Component="Email" />
+                    <RadzenTextBox Name="Email"
+                                   @bind-Value=@orderInProgress.Email
+                                   Style="display: block; width: 100%;"
+                                   Placeholder="elemento.details@gmail.com" />
+                    <RadzenRequiredValidator Component="Email"
+                                             Text="Email je vyžadován" />
+                    <RadzenEmailValidator Component="Email"
+                                          Text="Neplatný formát pro email." />
+
+                </RadzenColumn>
+            </RadzenRow>
+            <RadzenRow AlignItems="AlignItems.Center"
+                       JustifyContent="JustifyContent.Center"
+                       RowGap="0.25rem">
+
+                <RadzenColumn Size="12"
+                              SizeMD="8">
+                    <RadzenLabel Text="* Zvolte datum:"
+                                 Component="DatePickerDateOnlyType" />
+
+                    <RadzenDatePicker Value="@orderInProgress.ReservationDay"
+                                      DateFormat="dd/MM/yyyy"
+                                      Name="DatePickerDateOnlyType"
+                                      Style="display: block; width: 100%;"
+                                      Placeholder="Žádné zvolené datum"
+                                      Min="@DateTime.Today.AddDays(1)"
+                                      Max="@DateTime.Today.AddMonths(1)"
+                                      DateRender=@DateRender
+                                      TValue="DateTime"
+                                      ValueChanged=@OnValueChange
+                                      @ref=datePicker />
+
+                    <RadzenRequiredValidator Component="DatePickerDateOnlyType" Text="Datum je vyžadováno" />
+                </RadzenColumn>
+            </RadzenRow>
+            <RadzenRow Orientation="Orientation.Horizontal"
+                       AlignItems="AlignItems.Center"
+                       JustifyContent="JustifyContent.Center"
+                       RowGap="0.25rem">
+                <RadzenColumn Size="12" SizeMD="8">
+                    <RadzenLabel Text="* Zvolte program: " />
+                    <RadzenDropDown Name="Programs"
+                                    @bind-Value="orderInProgress.SelectedProgram"
+                                    Placeholder="Žádný zvolený program"
+                                    Style="width: 100%; max-width: 800px;"
+                                    Data="@_programs">
+                        <Template Context="DropDownContext">
+                            @(((Programs)DropDownContext).GetDisplayName())
+                        </Template>
+                    </RadzenDropDown>
+                    <RadzenRequiredValidator Component="Programs" Text="Zvolte prosím program" />
+                </RadzenColumn>
+
+            </RadzenRow>
+            <RadzenRow Orientation="Orientation.Horizontal"
+                       AlignItems="AlignItems.Center"
+                       JustifyContent="JustifyContent.Center"
+                       RowGap="0.25rem">
+
+                <RadzenColumn Size="12"
+                              SizeMD="8">
+                    <RadzenLabel Text=@timeText />
+
+                    <RadzenDropDown Name="TimeSelect"
+                                    @bind-Value="SelectedTime"
+                                    Style="width: 100%; max-width: 800px;"
+                                    Data="@dayWithOrders.OpenTimeSlots"
+                                    @ref=timePicker>
+                    </RadzenDropDown>
+
+                    <RadzenRequiredValidator Component="Programs"
+                                             Text="Zvolte prosím čas" />
+
+                </RadzenColumn>
+
+            </RadzenRow>
+
+            <b align="center"
+               class=" ErrorText">
+                @_wrongInput
+            </b>
+
+            <RadzenRow AlignItems="AlignItems.Center"
+                       JustifyContent="JustifyContent.Center"
+                       class="rz-mt-4">
+
+                <RadzenColumn Size="12"
+                              Offset="0"
+                              SizeMD="8"
+                              OffsetMD="4"
+                              Style="border: width:max-content;  display:flex; margin: 0 auto; justify-content:center">
+
+                    <RadzenButton ButtonType="ButtonType.Submit"
+                                  Text="Objednat"
+                                  Style="background-color:#b8860b; color:black; font-weight: bold; margin: 0 auto; width:max-content ">
+                    </RadzenButton>
+
+                </RadzenColumn>
+
+            </RadzenRow>
+
+        </RadzenStack>
+
+    </RadzenTemplateForm>
+
+</div>
+
+@code {
+
+    RadzenDatePicker<DateTime> datePicker;
+    RadzenDropDown<TimeOnly> timePicker;
+
+    public string timeText = "* Zvolte jeden z dostupných časů:";
+
+    DayWithOrders dayWithOrders = new();
+    public TimeOnly SelectedTime;
+
+    public List<TimeOnly> BasicTimeOption = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        WeekendCheck();
+
+        await GetDateWithOrders(orderInProgress.ReservationDay);
+
+        try
+        {
+            _programs = Enum.GetValues(typeof(Programs)).Cast<Programs>().ToList();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+    }
+
+    public void WeekendCheck()
+    {
+        orderInProgress.ReservationDay = DateTime.Today.AddDays(2);
+
+        switch (orderInProgress.ReservationDay.DayOfWeek)
+        {
+            case DayOfWeek.Saturday:
+                orderInProgress.ReservationDay = orderInProgress.ReservationDay.AddDays(2);
+                break;
+            case DayOfWeek.Sunday:
+                orderInProgress.ReservationDay = orderInProgress.ReservationDay.AddDays(1);
+                break;
+        }
+    }
+
+    #region DatabaseOperations
+
+    protected async Task AddOrder(Order order)
+    {
+        if (timePicker.Disabled == false)
+        {
+            try
+            {
+                var response = await Http.PostAsJsonAsync<Order>("api/Order/AddNewOrder", order);
+                if (response.IsSuccessStatusCode)
+                {
+                    await GetDateWithOrders(orderInProgress.ReservationDay);
+
+                    await DialogService.OpenAsync("Objednávka byla odeslána.", ds => @<div>
+        <span>Objednávka pro zákazníka @order.Name @order.Surname byla úspěšně zadána.</span>
+    </div>
+        , new Radzen.DialogOptions() { Width = "400px", Height = "150px" });
+
+                    await ReloadPage();
+                }
+                else
+                {
+                    await DialogService.OpenAsync("Nastala neočekávaná chyba při odesílání objednávky.", ds => @<div>
+        <span>Objednávku pro zákazníka @order.Name @order.Surname se nepodařilo odeslat.</span>
+    </div>, new Radzen.DialogOptions() { Width = "400px", Height = "150px" });
+
+                    _wrongInput = $"Nastala neočekávaná chyba při odesílání objednávky. {response.StatusCode}";
+                }
+            }
+            catch (Exception ex)
+            {
+                _wrongInput = $"Chyba při snaze spojit se se serverem. {ex.Message}";
+            }
+        }
+        else
+        {
+            _wrongInput = "Ve zvoleném datu nejsou žádné volné termíny.";
+        }
+    }
+
+    protected async Task GetDateWithOrders(DateTime date)
+    {
+        string selectedDate = date.ToString("yyyy - MM - dd 00:00:00.000");
+
+        try
+        {
+            dayWithOrders = await Http.GetFromJsonAsync<DayWithOrders>($"api/Order/GetDateWithOrders?selectedDate={selectedDate}");
+
+            if (dayWithOrders.OpenTimeSlots.Count == 0)
+            {
+                timePicker.Disabled = true;
+                timeText = "* Žadny dostupný volný termín";
+                return;
+            }
+            else
+            {
+                timePicker.Disabled = false;
+                timeText = "* Zvolte jeden z dostupných časů:";
+            }
+
+            BasicTimeOption = dayWithOrders.OpenTimeSlots;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+        finally
+        {
+            if (dayWithOrders.OpenTimeSlots.Count != 0)
+            {
+                SelectedTime = dayWithOrders.OpenTimeSlots[0];
+            }
+
+            orderInProgress.ReservationDay = date;
+
+            DialogService.Close();
+        }
+    }
+
+    #endregion
+
+    #region OrderForm
+
+    OrderInProgress orderInProgress = new OrderInProgress();
+
+    private List<Programs> _programs = new List<Programs>();
+
+    private DateOnly dateValue = DateOnly.FromDateTime(DateTime.UtcNow.AddHours(1));
+
+    public TimeOnly MinValue = new TimeOnly(9, 0, 0);
+    public TimeOnly MaxValue = new TimeOnly(18, 0, 0);
+
+    private string _wrongInput = "Před odesláním objednávky si prosím zkontrolujte všechny zadané údaje.";
+
+    private async Task OnSubmit(OrderInProgress model)
+    {
+        if (SelectedTime.Hour < MinValue.Hour || SelectedTime.Hour > MaxValue.Hour)
+        {
+            _wrongInput = "Zvolený čas není v povoleném rozmezí. Zvolte prosím čas mezi 9:00 a 18:00.";
+            return;
+        }
+
+        try
+        {
+            await OrderValidation(new Order(
+    DateTime.Today,
+    0,
+    model.FirstName,
+    model.LastName,
+    model.SelectedProgram.Value,
+    model.ReservationDay.AddHours(SelectedTime.Hour).AddMinutes(SelectedTime.Minute),
+    Status.Waiting,
+    model.PhoneNumber,
+    model.Email));
+        }
+        catch (Exception e)
+        {
+            _wrongInput = $"Nastala neočekávaná chyba při odesílání objednávky. {e.Message}";
+        }
+        finally
+        {
+        }
+    }
+
+    void OnInvalidSubmit(FormInvalidSubmitEventArgs args)
+    {
+        _wrongInput = "Špatně zadaný nebo prázdný údaj. Prosím překontrolujte vámi zadané údaje";
+    }
+
+    #region TimePick
+
+    void DateRender(DateRenderEventArgs args)
+    {
+        args.Disabled = args.Disabled || args.Date.DayOfWeek == DayOfWeek.Sunday || args.Date.DayOfWeek == DayOfWeek.Saturday;
+    }
+
+    async Task OnValueChange(DateTime date)
+    {
+        await GetDateWithOrders(date);
+    }
+    #endregion
+    #endregion
+
+    private async Task OrderValidation(Order order)
+    {
+        await DialogService.OpenAsync("Prosíme překontrolujte si své údaje", ds => @<div>
+        <div><strong>Jméno:</strong> @order.Name</div>
+        <div><strong>Příjmení:</strong> @order.Surname</div>
+        <div><strong>Tel. číslo:</strong> @order.PhoneNumber</div>
+        <div><strong>Email:</strong> @order.Email</div>
+        <div><strong>Datum rezervace:</strong> @(order.ReservationTime?.ToString("dd.MM.yyyy"))</div>
+        <div><strong>Čas rezervace:</strong> @(order.ReservationTime?.ToString("HH:mm"))</div>
+        <div><strong>Zvolený program:</strong> @order.SelectedProgram</div>
+        <div style="margin-top: 2rem; display: flex; justify-content: center;">
+            <RadzenButton Text="Odeslat" Click="@(async () => await AddOrder(order))" Style="background-color:#28a745; color:black; font-weight:bold;" />
+        </div>
+    </div>, new Radzen.DialogOptions() { Width = "400px", Height = "330px" });
+
+        DialogService.Close();
+    }
+
+
+    private async Task ReloadPage()
+    {
+        await JS.InvokeVoidAsync("location.reload");
+    }
+}
+

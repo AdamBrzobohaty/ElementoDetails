@@ -1,0 +1,382 @@
+﻿html, body {
+    font-family: 'Outfit', sans-serif;
+   /* font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;*/
+    background-color: #d8d8d6;
+}
+
+.ErrorText {
+    
+}
+
+.body {
+    margin: 0px;
+    justify-content: center; 
+    align-items: center; 
+}
+
+h1, h2, h3, h4 {
+    color: #b8860b;
+    outline: none;
+    font-weight: bold;
+    text-shadow: 2px 2px 2px #000000;
+}
+
+h1:focus {
+    outline: none;
+}
+
+a, .btn-link {
+    color: #0071c1;
+}
+
+.btn-primary {
+    color: #1a1a1a;
+    background-color: #1b6ec2;
+    border-color: #1861ac;
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+.content {
+    padding-top: 1.1rem;
+}
+
+.valid.modified:not([type=checkbox]) {
+    outline: 1px solid #26b050;
+}
+
+.invalid {
+    outline: 1px solid red;
+}
+
+.validation-message {
+    color: red;
+}
+
+#blazor-error-ui {
+    background: lightyellow;
+    bottom: 0;
+    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+    display: none;
+    left: 0;
+    padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+    #blazor-error-ui .dismiss {
+        cursor: pointer;
+        position: absolute;
+        right: 0.75rem;
+        top: 0.5rem;
+    }
+
+.blazor-error-boundary {
+    background: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTYiIGhlaWdodD0iNDkiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIG92ZXJmbG93PSJoaWRkZW4iPjxkZWZzPjxjbGlwUGF0aCBpZD0iY2xpcDAiPjxyZWN0IHg9IjIzNSIgeT0iNTEiIHdpZHRoPSI1NiIgaGVpZ2h0PSI0OSIvPjwvY2xpcFBhdGg+PC9kZWZzPjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMCkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0yMzUgLTUxKSI+PHBhdGggZD0iTTI2My41MDYgNTFDMjY0LjcxNyA1MSAyNjUuODEzIDUxLjQ4MzcgMjY2LjYwNiA1Mi4yNjU4TDI2Ny4wNTIgNTIuNzk4NyAyNjcuNTM5IDUzLjYyODMgMjkwLjE4NSA5Mi4xODMxIDI5MC41NDUgOTIuNzk1IDI5MC42NTYgOTIuOTk2QzI5MC44NzcgOTMuNTEzIDI5MSA5NC4wODE1IDI5MSA5NC42NzgyIDI5MSA5Ny4wNjUxIDI4OS4wMzggOTkgMjg2LjYxNyA5OUwyNDAuMzgzIDk5QzIzNy45NjMgOTkgMjM2IDk3LjA2NTEgMjM2IDk0LjY3ODIgMjM2IDk0LjM3OTkgMjM2LjAzMSA5NC4wODg2IDIzNi4wODkgOTMuODA3MkwyMzYuMzM4IDkzLjAxNjIgMjM2Ljg1OCA5Mi4xMzE0IDI1OS40NzMgNTMuNjI5NCAyNTkuOTYxIDUyLjc5ODUgMjYwLjQwNyA1Mi4yNjU4QzI2MS4yIDUxLjQ4MzcgMjYyLjI5NiA1MSAyNjMuNTA2IDUxWk0yNjMuNTg2IDY2LjAxODNDMjYwLjczNyA2Ni4wMTgzIDI1OS4zMTMgNjcuMTI0NSAyNTkuMzEzIDY5LjMzNyAyNTkuMzEzIDY5LjYxMDIgMjU5LjMzMiA2OS44NjA4IDI1OS4zNzEgNzAuMDg4N0wyNjEuNzk1IDg0LjAxNjEgMjY1LjM4IDg0LjAxNjEgMjY3LjgyMSA2OS43NDc1QzI2Ny44NiA2OS43MzA5IDI2Ny44NzkgNjkuNTg3NyAyNjcuODc5IDY5LjMxNzkgMjY3Ljg3OSA2Ny4xMTgyIDI2Ni40NDggNjYuMDE4MyAyNjMuNTg2IDY2LjAxODNaTTI2My41NzYgODYuMDU0N0MyNjEuMDQ5IDg2LjA1NDcgMjU5Ljc4NiA4Ny4zMDA1IDI1OS43ODYgODkuNzkyMSAyNTkuNzg2IDkyLjI4MzcgMjYxLjA0OSA5My41Mjk1IDI2My41NzYgOTMuNTI5NSAyNjYuMTE2IDkzLjUyOTUgMjY3LjM4NyA5Mi4yODM3IDI2Ny4zODcgODkuNzkyMSAyNjcuMzg3IDg3LjMwMDUgMjY2LjExNiA4Ni4wNTQ3IDI2My41NzYgODYuMDU0N1oiIGZpbGw9IiNGRkU1MDAiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjwvZz48L3N2Zz4=) no-repeat 1rem/1.8rem, #b32121;
+    padding: 1rem 1rem 1rem 3.7rem;
+    color: white;
+}
+
+    .blazor-error-boundary::after {
+        content: "An error has occurred."
+    }
+
+.loading-progress {
+    position: relative;
+    display: block;
+    width: 8rem;
+    height: 8rem;
+    margin: 20vh auto 1rem auto;
+}
+
+    .loading-progress circle {
+        fill: none;
+        stroke: #e0e0e0;
+        stroke-width: 0.6rem;
+        transform-origin: 50% 50%;
+        transform: rotate(-90deg);
+    }
+
+        .loading-progress circle:last-child {
+            stroke: #d69e2e;
+            stroke-dasharray: calc(3.141 * var(--blazor-load-percentage, 0%) * 0.8), 500%;
+            transition: stroke-dasharray 0.05s ease-in-out;
+        }
+
+.loading-progress-text {
+    position: absolute;
+    text-align: center;
+    font-weight: bold;
+    inset: calc(20vh + 3.25rem) 0 auto 0.2rem;
+}
+
+    .loading-progress-text:after {
+        content: var(--blazor-load-percentage-text, "Loading");
+    }
+
+code {
+    color: #c02d76;
+}
+
+.navbar {
+    background-color: #1d2124 !important; /* Nastav tmavě šedou barvu pozadí */
+   
+}
+
+.nav-scrollable { /* Barva pozadí pro boční menu */
+    background: linear-gradient(to bottom, #1d2124 0%, #444c53 50%, #1d2124 100%) !important; /* Tmavé pozadí */
+    color: #b8860b !important;
+    outline: none;
+    text-shadow: 1px 1px 2px #000000 !important;
+}
+
+
+.nav-link { /* TText pro odkazy*/
+    color: #b8860b !important; 
+    font-weight: bold !important;
+}
+
+
+    .nav-link i, .nav-link span { /* Barva ikon */
+        color: #d69e2e !important;
+        margin-left: 5px;
+        /*#b8860b*/
+    }
+
+
+    .nav-link:hover { /* Barva textu při přejetí myší */
+        color: #d4af37 !important;
+    }
+
+
+    .nav-link:hover { /* Barva textu při přejetí myší */
+        background-color: #495057 !important; 
+    }
+
+
+.navbar-brand {
+    color: #b8860b !important;
+    outline: none;
+    text-shadow: 1px 1px 5px #000000 !important;
+    font-weight: bold !important;
+}
+
+.banner-container {
+    width: 100%; 
+    height: 300px; 
+    overflow: hidden; /* Skryje oříznuté části obrázku */
+    margin: 0;
+}
+
+.responsive-banner {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/*----------------------Kontakt / O nás-------------------------*/
+.GrayPanel {
+    display: flex;
+    background-color: #333;
+    color: white;
+    border-radius: 1em;
+    max-width: 1500px;
+    width: 100%;
+    margin: 1em auto; 
+    padding: 1em 2%; 
+    box-sizing: border-box; 
+}
+
+.textPanel {
+    flex: 1;
+    margin-right: 1%;
+    transform: none;
+}
+
+.InfoText {
+    transform: none;
+    font-size: 1.2rem;
+    margin: 1em 0;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    margin-bottom: 3em;
+    margin-top: 3em;
+    margin-right: 1em;
+}
+
+    .InfoIcon {
+    color: #d69e2e;
+    margin-right: 2em;
+    margin-left: 1em;
+    transform: scale(2);
+    font-weight: bold;
+}
+
+.InfoMap {
+    width : 800px;
+    height: auto;
+    border-radius: 3em;
+}
+
+.TextDescription {
+    word-wrap: break-word;
+    border-radius: 1em;
+    max-width: 1500px;
+    width: 100%;
+    margin: 1em auto;
+    padding: 1em 2%;
+    box-sizing: border-box;
+    background-color: #333;
+    color: white;
+    text-align: center; /* Horizontálně na střed */
+}
+
+    .TextDescription p {
+        display: block;
+        font-weight: bold;
+        font-size: 1.2rem;
+        margin: 0;
+        padding-bottom: 10px; /* Rozestup mezi řádky */
+        text-align: center;
+    }
+
+    .TextDescription .ColorGold {
+        display: inline;
+        font-weight: bold;
+        font-size: 1.6rem;
+        margin-right: 10px;
+        color: #b8860b;
+        text-align: left;
+    }
+
+.SocialLinks {
+    display: flex; 
+    justify-content: center;
+    gap: 50px; /* Mezera mezi obrázky */
+    margin-top: 20px; 
+    
+}
+
+.SocialLink {
+    width: 100px;
+    height: 100px;
+    display: inline-block;
+}
+
+    .SocialLink img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Zachová proporce obrázku */
+        
+    }
+/*---------------Objednávky/Ceník-------------------------------*/
+
+.OrderForm {
+    justify-content: flex-start;
+    overflow: auto;
+    flex-basis: 40%;
+    flex-grow: 1;
+    width: 100%;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.WhiteText {
+    color: white;
+}
+
+.ButtonPanel {
+    display: flex;
+    gap: 1.5px;
+    padding: 0 10px;
+    width: calc(100% - 20px);
+}
+
+.PanelButton {
+    color: #b8860b;
+    font-weight: bold;
+    font-size: 1.6rem;
+    height: 100px;
+    flex: 1;
+    background-color: #333;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s; 
+}
+
+    .PanelButton:hover {
+        background-color: #555; 
+    }
+
+.ServicesImg {
+    width: calc(100% - 20px); 
+    margin: 10px; 
+    object-fit: cover; 
+}
+
+.ServicesPanel {
+    display: flex;
+    flex-direction: column;
+}
+
+/*---------------Galerie----------------------*/
+
+
+.GridImage {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Tři sloupce */
+    gap: 3px; 
+    box-sizing: border-box;
+    padding: 3px;
+}
+
+    .GridImage img {
+        width: 100%; 
+        height: auto; /* Zachování poměru stran obrázků */
+        border-radius: 1em; 
+    }
+
+.ImageGridSpecification {
+    overflow: hidden;
+}
+
+/*---------------Navmenu----------------------*/
+
+.nav-submenu {
+    margin-left: 20px; /* Odsazení podmenu */
+    border-left: 3px solid #b8860b; /* Oddělující čára */
+    padding-left: 10px;
+}
+
+.btn  {
+   width:100%;
+  
+}
+
+button.nav-link:focus { /*vypnutí obrsu */
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.align-left {
+    display: flex; /* Aktivuje Flexbox */
+    align-items: center; /* Zarovná obsah vertikálně na střed */
+    justify-content: flex-start; /* Zarovná obsah doleva */
+    /*gap: 3px;*/ /* Mezera mezi ikonou a textem */
+    text-align: left; /* Zajistí zarovnání textu vlevo */
+    color: #b8860b;
+    outline: none;
+    font-weight: bold;
+    text-shadow: 1px 1px 1px #000000;
+    font-size: 0.9rem;
+}
+
+
+/*--------------TestPage----------------------*/
+
+

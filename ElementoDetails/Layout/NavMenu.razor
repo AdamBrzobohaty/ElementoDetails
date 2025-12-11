@@ -1,0 +1,73 @@
+﻿<div class="top-row ps-3 navbar navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href=""><img src="images/bannerSide.png" height="50" alt="banner" class="responsive-banner"></a>
+        <button title="Navigation menu" class="navbar-toggler" @onclick="ToggleNavMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+    </div>
+</div>
+
+<div class="@NavMenuCssClass nav-scrollable" @onclick="ToggleNavMenu">
+    <nav class="flex-column">
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
+                <RadzenIcon Icon="home" /><span>Domů</span>
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+
+            <button class="nav-link btn button align-left" @onclick="ToggleSubMenu">
+                <RadzenIcon Icon="local_car_wash" /><span>Služby</span>
+            </button>
+
+            @if (IsSubMenuOpen)
+            {
+                <div class="nav-submenu px-3">
+                    <NavLink class="nav-link" href="orderForm">
+                        <RadzenIcon Icon="calendar_add_on" /><span>Rezervace</span>
+                    </NavLink>
+                    <NavLink class="nav-link" href="cenik">
+                        <RadzenIcon Icon="car_tag" /><span>Ceník služeb</span>
+                    </NavLink>
+                </div>
+            }
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="galerie">
+                <RadzenIcon Icon="gallery_thumbnail" /><span>Galerie</span>
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="kontakt">
+                <RadzenIcon Icon="info" /><span>Kontakt</span>
+
+            </NavLink>
+        </div>
+
+    </nav>
+</div>
+
+
+@code {
+    private bool collapseNavMenu = true;
+    private bool IsSubMenuOpen = false;
+
+    private string? NavMenuCssClass => collapseNavMenu ? "collapse" : null;
+
+    private void ToggleNavMenu()
+    {
+        collapseNavMenu = !collapseNavMenu;
+    }
+
+
+
+    private void ToggleSubMenu()
+    {
+        IsSubMenuOpen = !IsSubMenuOpen;
+    }
+
+}

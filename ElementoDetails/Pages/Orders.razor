@@ -1,0 +1,115 @@
+﻿@page "/orders"
+@using ElementoDetails.Shared.Models;
+@using Microsoft.EntityFrameworkCore;
+@inject Blazored.LocalStorage.ILocalStorageService LocalStorage
+@inject NavigationManager Navigation;
+@inject HttpClient httpClient;
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<RadzenDataGrid AllowFiltering="true"
+				AllowColumnResize="true"
+				AllowAlternatingRows="false"
+				FilterMode="FilterMode.Simple"
+				AllowSorting="true"
+				PageSize="20"
+				AllowPaging="true"
+				PagerHorizontalAlign="HorizontalAlign.Center"
+				ShowPagingSummary="true"
+				Data="@listOfOrders"
+				ColumnWidth="160px"
+				LogicalFilterOperator="LogicalFilterOperator.Or"
+				SelectionMode="DataGridSelectionMode.Single"
+				@bind-Value=@selectedOrders>
+	<Columns>
+		<RadzenDataGridColumn 
+			Property="@nameof(Order.ID)"
+			Filterable="false" Title="ID"
+			Frozen="true" Width="60px" />
+		<RadzenDataGridColumn 
+			Property="@nameof(Order.Date)" 
+			Title="Datum Objednání" 
+			Frozen="true" Width="160px" 
+			FormatString="{0:d}" />
+		<RadzenDataGridColumn 
+			Property="@nameof(Order.Name)" 
+			Filterable="false" Title="Name" 
+			Width="100px" />
+		<RadzenDataGridColumn 
+			Property="@nameof(Order.Surname)" 
+			Title="Last Name" 
+			Width="160px" />
+		<RadzenDataGridColumn 
+			Property="@nameof(Order.ReservationTime)" 
+			Title="Datum Rezervace" Frozen="true" 
+			Width="160px" 
+			FormatString="{0:dd.MM.yyyy HH:mm}" />
+		<RadzenDataGridColumn 
+			Property="@nameof(Order.SelectedProgram)"
+			Title="Zvolený Program" 
+			Frozen="true" 
+			Width="160px" 
+			FormatString="{0:d}" />
+		<RadzenDataGridColumn 
+			Property="@nameof(Order.PhoneNumber)" 
+			Title="Telefoní číslo"
+			Frozen="true" Width="160px" 
+			FormatString="{0:d}" />
+		<RadzenDataGridColumn 
+			Property="@nameof(Order.Email)" 
+			Title="Email" 
+			Frozen="true" 
+			Width="160px" 
+			FormatString="{0:d}" />
+		<RadzenDataGridColumn 
+			Property="@nameof(Order.Status)" 
+			Title="Status" 
+			Frozen="true" 
+			Width="120px" 
+			FormatString="{0:d}" />
+	</Columns>
+</RadzenDataGrid>
+
+@code
+{
+	IQueryable<Order> ordes;
+	IList<Order> selectedOrders;
+	List<Order> listOfOrders = new List<Order>();
+
+	protected override async Task OnInitializedAsync()
+	{
+		string token = null;
+
+		try
+		{
+			token = await LocalStorage.GetItemAsync<string>("token");
+		}
+		catch (Exception e)
+		{
+
+		}
+
+		if (token == null)
+		{
+			Navigation.NavigateTo("/");
+			return;
+		}
+
+		var request = new HttpRequestMessage(HttpMethod.Get, $"api/order/getorders?token={Uri.EscapeDataString(token)}");
+
+		var response = await httpClient.SendAsync(request);
+
+		try
+		{
+			listOfOrders = await response.Content.ReadFromJsonAsync<List<Order>>();
+			selectedOrders = new List<Order>() { listOfOrders.FirstOrDefault() };
+			await httpClient.PostAsync("api/Token/ClearOldTokens", null);
+		}
+		catch
+		{
+			Navigation.NavigateTo("/login");
+		}
+	}
+}
+
